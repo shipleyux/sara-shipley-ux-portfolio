@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swansea Women's Aid case study &middot; Sara Shipley UX</title>
+<meta name="description" content="A research-led redesign for Swansea Women's Aid, rebuilt around three audiences in crisis, with a visible safety exit and a lightweight CMS.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff; --ink:#15141a; --muted:#625f6b; --line:#ece6e1;
+    --peach:#f3cfc0; --peach-deep:#e8b6a3; --cream:#faf6f2;
+    --black:#15141a;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .serif{font-family:'Fraunces',serif;}
+  .wrap{max-width:1140px;margin:0 auto;padding-inline:40px;}
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+  .skip-link{
+    position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:12px 20px;
+    z-index:100;border-radius:0 0 8px 0;text-decoration:none;font-size:.9rem;
+  }
+  .skip-link:focus{left:0;}
+
+  nav{display:flex;align-items:center;justify-content:space-between;padding:30px 0;position:relative;}
+  .brand{font-family:'Fraunces',serif;font-weight:500;font-size:1.3rem;letter-spacing:-.01em;color:var(--ink);text-decoration:none;}
+  .navlinks{display:flex;gap:32px;align-items:center;font-size:.92rem;font-weight:500;}
+  .navlinks a{text-decoration:none;color:var(--ink);}
+  .navtoggle{display:none;background:none;border:1.5px solid var(--ink);border-radius:8px;width:40px;height:40px;font-size:1.1rem;cursor:pointer;flex-shrink:0;}
+  .btn{display:inline-block;padding:13px 26px;border-radius:30px;font-weight:600;font-size:.88rem;text-decoration:none;border:1.5px solid var(--ink);white-space:nowrap;}
+  .btn.primary{background:var(--peach);border-color:var(--peach);color:var(--ink);}
+  .btn.outline{background:transparent;color:var(--ink);}
+  .btn.ghost{background:transparent;color:var(--ink);padding:0;border:none;font-weight:600;text-decoration:underline;}
+
+  @media (max-width:760px){
+    .navtoggle{display:block;}
+    .navlinks{
+      position:absolute;top:calc(100% + 10px);right:0;left:0;
+      background:#fff;border:1px solid var(--line);border-radius:14px;
+      flex-direction:column;align-items:flex-start;gap:0;padding:8px;
+      box-shadow:0 16px 40px rgba(0,0,0,.08);
+      display:none;z-index:40;
+    }
+    .navlinks.open{display:flex;}
+    .navlinks a{width:100%;padding:14px 12px;border-radius:8px;}
+    .navlinks .btn{width:100%;text-align:center;margin-top:4px;}
+  }
+
+  .page-head{padding:50px 0 10px;}
+  .eyebrow{font-weight:600;font-size:.85rem;letter-spacing:.03em;margin-bottom:16px;display:block;color:var(--muted);text-transform:uppercase;}
+  .page-head h1{font-family:'Fraunces',serif;font-weight:500;font-size:2.3rem;letter-spacing:-.01em;margin:0 0 16px;max-width:22ch;}
+  .page-head .lede{color:var(--muted);font-size:1.05rem;max-width:62ch;margin:0 0 24px;}
+  .cs-meta-row{display:flex;flex-wrap:wrap;gap:10px 22px;padding-bottom:30px;border-bottom:1px solid var(--line);margin-bottom:40px;}
+  .cs-meta-item{font-size:.82rem;color:var(--muted);}
+  .cs-meta-item strong{color:var(--ink);font-weight:600;display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.03em;margin-bottom:3px;}
+  .cs-meta-item a{font-weight:600;text-decoration:underline;color:var(--ink);}
+
+  .cs-split{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:10px 0 60px;}
+  .cs-split h3{font-family:'Fraunces',serif;font-weight:500;font-size:1.25rem;margin:0 0 10px;}
+  .cs-split p{color:var(--muted);font-size:.96rem;margin:0;}
+
+  .cs-section{padding:50px 0;border-top:1px solid var(--line);}
+  .cs-label{font-weight:600;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;color:var(--peach-deep);display:block;margin-bottom:16px;}
+  .cs-section h2{font-family:'Fraunces',serif;font-weight:500;font-size:1.7rem;margin:0 0 16px;}
+  .cs-section > .wrap > p{color:var(--muted);font-size:1rem;max-width:68ch;margin:0 0 20px;}
+
+  .cs-list{list-style:none;margin:0;padding:0;max-width:68ch;}
+  .cs-list li{position:relative;padding-left:24px;margin-bottom:12px;color:var(--muted);font-size:.96rem;}
+  .cs-list li::before{content:'';position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:var(--peach-deep);}
+
+  .cs-figures-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:30px 0 20px;}
+  .cs-figure{margin:0;}
+  .cs-figure img{border-radius:16px;border:1px solid var(--line);}
+  .cs-figure figcaption{font-size:.82rem;color:var(--muted);margin-top:10px;}
+  .cs-figure.single{max-width:760px;}
+
+  .cs-quote{background:var(--cream);border-radius:22px;padding:50px;text-align:center;max-width:760px;margin:0 auto;}
+  .cs-quote blockquote{margin:0;font-family:'Fraunces',serif;font-style:italic;font-size:1.2rem;line-height:1.5;color:var(--ink);}
+  .cs-quote .t-name{margin-top:18px;font-weight:600;font-size:.9rem;}
+  .cs-quote .t-role{font-size:.78rem;color:var(--muted);}
+
+  .cs-cta{padding:30px 0 100px;}
+  .cs-cta .gi-card{
+    background:var(--black);color:#fff;border-radius:24px;padding:60px;text-align:center;
+  }
+  .cs-cta h2{font-family:'Fraunces',serif;font-weight:500;font-size:1.9rem;margin:0 0 14px;color:#fff;}
+  .cs-cta p{color:rgba(255,255,255,.7);font-size:1rem;max-width:48ch;margin:0 auto 26px;}
+  .cs-cta .btn.primary{background:var(--peach);border-color:var(--peach);color:var(--ink);}
+
+  .cs-more{padding:20px 0 60px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted);}
+  .cs-more a{font-weight:600;text-decoration:underline;color:var(--ink);}
+
+  footer.site-footer{padding:30px 0;border-top:1px solid var(--line);}
+  footer.site-footer .wrap{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);}
+
+  @media (max-width:860px){
+    .cs-split{grid-template-columns:1fr;gap:26px;}
+    .cs-figures-2{grid-template-columns:1fr;}
+  }
+  @media (max-width:760px){
+    .page-head h1{font-size:1.9rem;}
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header>
+  <nav class="wrap" aria-label="Primary">
+    <a href="index.html" class="brand">Sara Shipley</a>
+    <button class="navtoggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">&#9776;</button>
+    <div class="navlinks" id="navLinks">
+      <a href="index.html#work">Work</a>
+      <a href="services.html">Services</a>
+      <a href="contact.html">Contact</a>
+      <a href="contact.html" class="btn outline">Book Consultation</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="page-head">
+  <div class="wrap">
+    <span class="eyebrow">Case Study &middot; Crisis-support charity</span>
+    <h1>Swansea Women's Aid: a research-led redesign</h1>
+    <p class="lede">A full redesign for a local domestic abuse charity, built around three audiences with very different needs, and very different amounts of time to find what they need.</p>
+    <div class="cs-meta-row">
+      <div class="cs-meta-item"><strong>Role</strong>UX research &amp; design</div>
+      <div class="cs-meta-item"><strong>Status</strong>Live, ongoing iteration</div>
+      <div class="cs-meta-item"><strong>Live site</strong><a href="https://www.swanseawomensaid.com" target="_blank" rel="noopener">swanseawomensaid.com &rarr;</a></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap cs-split">
+    <div>
+      <h3>The Challenge</h3>
+      <p>A site that had to work for three audiences at once: women seeking help, often in crisis; donors and funders; and volunteers. The existing site buried the helpline below twelve nav items, and staff had no way to update content without developer help.</p>
+    </div>
+    <div>
+      <h3>The Solution</h3>
+      <p>Navigation rebuilt around the three priority audiences, crisis support first. A visible "quick exit" safety feature, plain-language guidance on recognising abuse, and a lightweight CMS for the team to publish without developer help.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cs-section">
+  <div class="wrap">
+    <span class="cs-label">Research</span>
+    <h2>What stakeholder interviews and user research turned up</h2>
+    <ul class="cs-list">
+      <li>Many women weren't sure whether what they were experiencing qualified as abuse.</li>
+      <li>The existing site was hard to navigate, with no clear structure per audience.</li>
+      <li>Staff had no way to update content without developer support.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cs-section">
+  <div class="wrap">
+    <span class="cs-label">Redesign</span>
+    <h2>A calmer layout, crisis messaging first</h2>
+    <div class="cs-figures-2">
+      <figure class="cs-figure">
+        <img src="before.jpg" alt="The original Swansea Women's Aid homepage: a dense top navigation bar with twelve links, and the helpline number placed below the fold.">
+        <figcaption>Before: twelve nav items, helpline buried below the fold.</figcaption>
+      </figure>
+      <figure class="cs-figure">
+        <img src="after.jpg" alt="The live, redesigned Swansea Women's Aid homepage: a calmer layout with a persistent safety bar, clear primary actions, and a simplified page structure.">
+        <figcaption>After: a persistent safety bar and crisis messaging first.</figcaption>
+      </figure>
+    </div>
+    <a href="https://www.swanseawomensaid.com" target="_blank" rel="noopener" class="btn ghost">View the live site &rarr;</a>
+  </div>
+</section>
+
+<section class="cs-section">
+  <div class="wrap">
+    <span class="cs-label">Outcome &middot; Updated September 2026</span>
+    <h2>Continued iteration: a full UX review and refresh</h2>
+    <p>The site had been rebuilt in a hurry after an accidental content loss, so parts were never finished. I went back through it: fixing what hadn't been properly rebuilt, tightening the design, reorganising key journeys in plain English, and completing a full WCAG 2.2 AA accessibility pass, while keeping the charity's existing branding.</p>
+    <figure class="cs-figure single">
+      <img src="images/swa-gethelp-new.jpg" alt="The Swansea Women's Aid Get help page, showing a persistent exit-site bar with a tap-to-call helpline number, and two clear buttons: Call 999 and Call our 24-hour helpline.">
+      <figcaption>A persistent, back-button-proof exit route, and a Get help page leading with two unambiguous actions.</figcaption>
+    </figure>
+    <ul class="cs-list" style="margin-top:28px;">
+      <li>A rebuilt, back-button-proof safety exit, and a Get help page with two clear actions.</li>
+      <li>Navigation and services reorganised in plain English, replacing internal acronyms.</li>
+      <li>A full WCAG 2.2 AA pass, plus a Welsh and community-languages menu.</li>
+      <li>Consistent design across desktop and mobile, with compressed images for faster loading.</li>
+      <li>CMS and forms fixed, including a Get involved form that reaches the team.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cs-section" style="border-top:none;">
+  <div class="wrap">
+    <div class="cs-quote">
+      <blockquote>&ldquo;It was a pleasure to work with Sara on our website design. From conception through to launch she made the process easy and accessible. She was professional, knowledgeable and thorough and always approachable if we had any queries.&rdquo;</blockquote>
+      <div class="t-name">Lisa</div>
+      <div class="t-role">Operations Manager, Swansea Women's Aid</div>
+    </div>
+  </div>
+</section>
+
+<section class="cs-cta">
+  <div class="wrap">
+    <div class="gi-card">
+      <h2>Need a research-led redesign?</h2>
+      <p>If your site needs to work harder for the people who rely on it most, let's talk about what that could look like.</p>
+      <a href="contact.html" class="btn primary">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<div class="wrap cs-more">
+  More case studies: <a href="case-study-sober-points.html">Sober Points</a> &middot; <a href="case-study-ather-alchemy.html">Ather Alchemy</a> &middot; <a href="index.html#work">Back to all projects</a>
+</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; Sara Shipley &middot; UX Design &amp; Consulting</span>
+    <span>Swansea, UK</span>
+  </div>
+</footer>
+
+<script>
+  var navToggle = document.getElementById('navToggle');
+  var navLinksEl = document.getElementById('navLinks');
+  navToggle.addEventListener('click', function(){
+    var isOpen = navLinksEl.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+  navLinksEl.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ navLinksEl.classList.remove('open'); });
+  });
+</script>
+
+</body>
+</html>
