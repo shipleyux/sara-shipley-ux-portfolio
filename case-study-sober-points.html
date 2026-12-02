@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sober Points case study &middot; Sara Shipley UX</title>
+<meta name="description" content="Sober Points: a web and native app helping people find sober-friendly venues, founded and designed end to end by Sara Shipley.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff; --ink:#15141a; --muted:#625f6b; --line:#ece6e1;
+    --peach:#f3cfc0; --peach-deep:#e8b6a3; --cream:#faf6f2;
+    --black:#15141a;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .serif{font-family:'Fraunces',serif;}
+  .wrap{max-width:1140px;margin:0 auto;padding-inline:40px;}
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+  .skip-link{
+    position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:12px 20px;
+    z-index:100;border-radius:0 0 8px 0;text-decoration:none;font-size:.9rem;
+  }
+  .skip-link:focus{left:0;}
+
+  nav{display:flex;align-items:center;justify-content:space-between;padding:30px 0;position:relative;}
+  .brand{font-family:'Fraunces',serif;font-weight:500;font-size:1.3rem;letter-spacing:-.01em;color:var(--ink);text-decoration:none;}
+  .navlinks{display:flex;gap:32px;align-items:center;font-size:.92rem;font-weight:500;}
+  .navlinks a{text-decoration:none;color:var(--ink);}
+  .navtoggle{display:none;background:none;border:1.5px solid var(--ink);border-radius:8px;width:40px;height:40px;font-size:1.1rem;cursor:pointer;flex-shrink:0;}
+  .btn{display:inline-block;padding:13px 26px;border-radius:30px;font-weight:600;font-size:.88rem;text-decoration:none;border:1.5px solid var(--ink);white-space:nowrap;}
+  .btn.primary{background:var(--peach);border-color:var(--peach);color:var(--ink);}
+  .btn.outline{background:transparent;color:var(--ink);}
+  .btn.ghost{background:transparent;color:var(--ink);padding:0;border:none;font-weight:600;text-decoration:underline;}
+
+  @media (max-width:760px){
+    .navtoggle{display:block;}
+    .navlinks{
+      position:absolute;top:calc(100% + 10px);right:0;left:0;
+      background:#fff;border:1px solid var(--line);border-radius:14px;
+      flex-direction:column;align-items:flex-start;gap:0;padding:8px;
+      box-shadow:0 16px 40px rgba(0,0,0,.08);
+      display:none;z-index:40;
+    }
+    .navlinks.open{display:flex;}
+    .navlinks a{width:100%;padding:14px 12px;border-radius:8px;}
+    .navlinks .btn{width:100%;text-align:center;margin-top:4px;}
+  }
+
+  .page-head{padding:50px 0 10px;}
+  .eyebrow{font-weight:600;font-size:.85rem;letter-spacing:.03em;margin-bottom:16px;display:block;color:var(--muted);text-transform:uppercase;}
+  .page-head h1{font-family:'Fraunces',serif;font-weight:500;font-size:2.3rem;letter-spacing:-.01em;margin:0 0 16px;max-width:22ch;}
+  .page-head .lede{color:var(--muted);font-size:1.05rem;max-width:62ch;margin:0 0 24px;}
+  .cs-meta-row{display:flex;flex-wrap:wrap;gap:10px 22px;padding-bottom:30px;border-bottom:1px solid var(--line);margin-bottom:40px;}
+  .cs-meta-item{font-size:.82rem;color:var(--muted);}
+  .cs-meta-item strong{color:var(--ink);font-weight:600;display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.03em;margin-bottom:3px;}
+  .cs-meta-item a{font-weight:600;text-decoration:underline;color:var(--ink);}
+
+  .cs-split{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:10px 0 60px;}
+  .cs-split h3{font-family:'Fraunces',serif;font-weight:500;font-size:1.25rem;margin:0 0 10px;}
+  .cs-split p{color:var(--muted);font-size:.96rem;margin:0;}
+
+  .cs-section{padding:50px 0;border-top:1px solid var(--line);}
+  .cs-label{font-weight:600;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;color:var(--peach-deep);display:block;margin-bottom:16px;}
+  .cs-section h2{font-family:'Fraunces',serif;font-weight:500;font-size:1.7rem;margin:0 0 16px;}
+  .cs-section > .wrap > p{color:var(--muted);font-size:1rem;max-width:68ch;margin:0 0 20px;}
+
+  .cs-list{list-style:none;margin:0;padding:0;max-width:68ch;}
+  .cs-list li{position:relative;padding-left:24px;margin-bottom:12px;color:var(--muted);font-size:.96rem;}
+  .cs-list li::before{content:'';position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:var(--peach-deep);}
+
+  .cs-figures-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:30px 0 20px;align-items:start;}
+  .cs-figure{margin:0;}
+  .cs-figure img{border-radius:16px;border:1px solid var(--line);}
+  .cs-figure figcaption{font-size:.82rem;color:var(--muted);margin-top:10px;}
+  .cs-figure.single{max-width:760px;}
+
+  .cs-app-grid{display:flex;flex-wrap:wrap;gap:18px;margin:26px 0 10px;}
+  .cs-app-grid figure{width:150px;margin:0;}
+  .cs-app-grid img{border-radius:14px;border:1px solid var(--line);}
+  .cs-app-grid figcaption{font-size:.76rem;color:var(--muted);margin-top:8px;}
+
+  .cs-factbox{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:10px;padding:28px;background:var(--cream);border-radius:18px;}
+  .cs-factbox div{font-size:.82rem;color:var(--muted);}
+  .cs-factbox strong{display:block;color:var(--ink);font-size:.72rem;text-transform:uppercase;letter-spacing:.03em;margin-bottom:4px;}
+
+  .cs-cta{padding:30px 0 100px;}
+  .cs-cta .gi-card{
+    background:var(--black);color:#fff;border-radius:24px;padding:60px;text-align:center;
+  }
+  .cs-cta h2{font-family:'Fraunces',serif;font-weight:500;font-size:1.9rem;margin:0 0 14px;color:#fff;}
+  .cs-cta p{color:rgba(255,255,255,.7);font-size:1rem;max-width:48ch;margin:0 auto 26px;}
+  .cs-cta .btn.primary{background:var(--peach);border-color:var(--peach);color:var(--ink);}
+
+  .cs-more{padding:20px 0 60px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted);}
+  .cs-more a{font-weight:600;text-decoration:underline;color:var(--ink);}
+
+  footer.site-footer{padding:30px 0;border-top:1px solid var(--line);}
+  footer.site-footer .wrap{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);}
+
+  @media (max-width:860px){
+    .cs-split{grid-template-columns:1fr;gap:26px;}
+    .cs-figures-2{grid-template-columns:1fr;}
+    .cs-factbox{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:760px){
+    .page-head h1{font-size:1.9rem;}
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header>
+  <nav class="wrap" aria-label="Primary">
+    <a href="index.html" class="brand">Sara Shipley</a>
+    <button class="navtoggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">&#9776;</button>
+    <div class="navlinks" id="navLinks">
+      <a href="index.html#work">Work</a>
+      <a href="services.html">Services</a>
+      <a href="contact.html">Contact</a>
+      <a href="contact.html" class="btn outline">Book Consultation</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="page-head">
+  <div class="wrap">
+    <span class="eyebrow">Case Study &middot; Web &amp; native app</span>
+    <h1>Sober Points: finding sober-friendly places</h1>
+    <p class="lede">Sober Points helps people find places where choosing not to drink doesn't mean compromising on the experience. I founded the product and led its design from early research through to a live web platform and native app.</p>
+    <div class="cs-meta-row">
+      <div class="cs-meta-item"><strong>Role</strong>Founder &amp; Product/UX Designer</div>
+      <div class="cs-meta-item"><strong>Platforms</strong>Responsive web &middot; iOS/React Native app</div>
+      <div class="cs-meta-item"><strong>Status</strong>Live product, continuously iterated</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap cs-split">
+    <div>
+      <h3>The Challenge</h3>
+      <p>Finding somewhere to eat or socialise is easy. Finding somewhere genuinely good when you're not drinking is harder: information about alcohol-free options is often incomplete, buried in menus, or unavailable until you arrive.</p>
+    </div>
+    <div>
+      <h3>The Solution</h3>
+      <p>A focused discovery tool, mapped end-to-end rather than designed screen by screen: search by location, filter results, then open a venue profile with alcohol-free options and community reviews.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cs-section">
+  <div class="wrap">
+    <span class="cs-label">Research</span>
+    <h2>Narrowing a much bigger idea</h2>
+    <ul class="cs-list">
+      <li>Early concepts explored a much broader sober-living ecosystem: communities, podcasts, events.</li>
+      <li>Usability testing on those concepts repeatedly surfaced the same thing: people didn't want another community platform, they wanted a fast, trustworthy answer to "where can I go near me?"</li>
+    </ul>
+    <figure class="cs-figure single" style="margin-top:26px;">
+      <img src="images/sober-early-concepts.png" alt="Early Sober Points concept wireframes for the homepage, community directory, podcasts and Sober Map.">
+      <figcaption>Early concept exploration, before the proposition was narrowed.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="cs-section">
+  <div class="wrap">
+    <span class="cs-label">Design</span>
+    <h2>Designing a two-sided service</h2>
+    <p>Because the product depends on the quality of venue data behind it, I designed contribution, moderation and venue-claiming journeys alongside the consumer experience, then used product analytics and qualitative research after launch to prioritise what to fix next. One recurring lesson: venue type and venue attribute don't belong at the same level, and treating them as equivalent filters created a confusing hierarchy as the dataset grew. Separating them was a small change that showed how the information architecture has to evolve as a product matures.</p>
+    <div class="cs-figures-2">
+      <figure class="cs-figure">
+        <img src="images/sober-service-map.png" alt="A board mapping the Sober Points service across Home, About, the Sober Map, how to contribute, Blog and Contact.">
+        <figcaption>Mapping the service end-to-end, not just individual screens.</figcaption>
+      </figure>
+      <figure class="cs-figure">
+        <img src="images/sober-sitemap-diagram.png" alt="A Sober Points site map diagram showing how the home, shop, sober map, community, about and contact pages relate to each other.">
+        <figcaption>The underlying site map behind it.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="cs-section">
+  <div class="wrap">
+    <span class="cs-label">Product</span>
+    <h2>From web product to native app</h2>
+    <p>As the product developed, I translated the experience into a native mobile app: not a visual port of the website, but a rethink of map behaviour, navigation, authentication, saved venues and deep links. It's now a live product with hundreds of sober-friendly venues and real users searching and contributing.</p>
+    <div class="cs-app-grid">
+      <figure>
+        <img src="images/sober-app/sober-app-explore.jpg" alt="The Sober Points app's Explore map, showing sober-friendly venue pins across central London with category filters above the map.">
+        <figcaption>Explore: filterable map of approved venues</figcaption>
+      </figure>
+      <figure>
+        <img src="images/sober-app/sober-app-venue-detail.jpg" alt="A Sober Points venue detail page for Mikkeller Brewpub London, showing its sober-friendly features, Sober Points reviews and Google reviews.">
+        <figcaption>Venue profile with sober-friendly features and reviews</figcaption>
+      </figure>
+      <figure>
+        <img src="images/sober-app/sober-app-saved.png" alt="The Sober Points Saved tab, showing three saved venues with ratings and a review prompt for each.">
+        <figcaption>Saved venues</figcaption>
+      </figure>
+      <figure>
+        <img src="images/sober-app/sober-app-contribute.png" alt="The Sober Points Contribute screen, with options to add a venue or write a review.">
+        <figcaption>Contribute: add a venue or review</figcaption>
+      </figure>
+      <figure>
+        <img src="images/sober-app/sober-app-profile.png" alt="The Sober Points Profile screen, showing the user's points, contributions, referrals and an invite-a-friend link.">
+        <figcaption>Profile, points and referrals</figcaption>
+      </figure>
+    </div>
+    <div class="cs-factbox">
+      <div><strong>Role</strong>Founder &amp; Product/UX Designer</div>
+      <div><strong>Responsibilities</strong>User research &middot; IA &middot; Interaction design &middot; Prototyping &middot; Usability testing &middot; UI design</div>
+      <div><strong>Platforms</strong>Responsive web app &middot; iOS/React Native app</div>
+      <div><strong>Status</strong>Live product, continuously iterated</div>
+    </div>
+  </div>
+</section>
+
+<section class="cs-cta">
+  <div class="wrap">
+    <div class="gi-card">
+      <h2>Building a product from scratch?</h2>
+      <p>If you've got an idea that needs research, design and a real build behind it, let's talk about how to get it moving.</p>
+      <a href="contact.html" class="btn primary">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<div class="wrap cs-more">
+  More case studies: <a href="case-study-swansea.html">Swansea Women's Aid</a> &middot; <a href="case-study-ather-alchemy.html">Ather Alchemy</a> &middot; <a href="index.html#work">Back to all projects</a>
+</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; Sara Shipley &middot; UX Design &amp; Consulting</span>
+    <span>Swansea, UK</span>
+  </div>
+</footer>
+
+<script>
+  var navToggle = document.getElementById('navToggle');
+  var navLinksEl = document.getElementById('navLinks');
+  navToggle.addEventListener('click', function(){
+    var isOpen = navLinksEl.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+  navLinksEl.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ navLinksEl.classList.remove('open'); });
+  });
+</script>
+
+</body>
+</html>
