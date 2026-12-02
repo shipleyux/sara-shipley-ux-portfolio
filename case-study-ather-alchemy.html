@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ather Alchemy case study &middot; Sara Shipley UX</title>
+<meta name="description" content="Ather Alchemy: building a website for a grief counselling practitioner based in the Himalayas to reach clients internationally. Currently in progress.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff; --ink:#15141a; --muted:#625f6b; --line:#ece6e1;
+    --peach:#f3cfc0; --peach-deep:#e8b6a3; --cream:#faf6f2;
+    --black:#15141a;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .serif{font-family:'Fraunces',serif;}
+  .wrap{max-width:1140px;margin:0 auto;padding-inline:40px;}
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+  .skip-link{
+    position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:12px 20px;
+    z-index:100;border-radius:0 0 8px 0;text-decoration:none;font-size:.9rem;
+  }
+  .skip-link:focus{left:0;}
+
+  nav{display:flex;align-items:center;justify-content:space-between;padding:30px 0;position:relative;}
+  .brand{font-family:'Fraunces',serif;font-weight:500;font-size:1.3rem;letter-spacing:-.01em;color:var(--ink);text-decoration:none;}
+  .navlinks{display:flex;gap:32px;align-items:center;font-size:.92rem;font-weight:500;}
+  .navlinks a{text-decoration:none;color:var(--ink);}
+  .navtoggle{display:none;background:none;border:1.5px solid var(--ink);border-radius:8px;width:40px;height:40px;font-size:1.1rem;cursor:pointer;flex-shrink:0;}
+  .btn{display:inline-block;padding:13px 26px;border-radius:30px;font-weight:600;font-size:.88rem;text-decoration:none;border:1.5px solid var(--ink);white-space:nowrap;}
+  .btn.primary{background:var(--peach);border-color:var(--peach);color:var(--ink);}
+  .btn.outline{background:transparent;color:var(--ink);}
+
+  @media (max-width:760px){
+    .navtoggle{display:block;}
+    .navlinks{
+      position:absolute;top:calc(100% + 10px);right:0;left:0;
+      background:#fff;border:1px solid var(--line);border-radius:14px;
+      flex-direction:column;align-items:flex-start;gap:0;padding:8px;
+      box-shadow:0 16px 40px rgba(0,0,0,.08);
+      display:none;z-index:40;
+    }
+    .navlinks.open{display:flex;}
+    .navlinks a{width:100%;padding:14px 12px;border-radius:8px;}
+    .navlinks .btn{width:100%;text-align:center;margin-top:4px;}
+  }
+
+  .page-head{padding:50px 0 10px;}
+  .eyebrow{font-weight:600;font-size:.85rem;letter-spacing:.03em;margin-bottom:16px;display:block;color:var(--muted);text-transform:uppercase;}
+  .page-head h1{font-family:'Fraunces',serif;font-weight:500;font-size:2.3rem;letter-spacing:-.01em;margin:0 0 16px;max-width:22ch;}
+  .page-head .lede{color:var(--muted);font-size:1.05rem;max-width:62ch;margin:0 0 24px;}
+  .cs-meta-row{display:flex;flex-wrap:wrap;gap:10px 22px;padding-bottom:30px;border-bottom:1px solid var(--line);margin-bottom:40px;}
+  .cs-meta-item{font-size:.82rem;color:var(--muted);}
+  .cs-meta-item strong{color:var(--ink);font-weight:600;display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.03em;margin-bottom:3px;}
+
+  .cs-split{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:10px 0 60px;}
+  .cs-split h3{font-family:'Fraunces',serif;font-weight:500;font-size:1.25rem;margin:0 0 10px;}
+  .cs-split p{color:var(--muted);font-size:.96rem;margin:0;}
+
+  .cs-section{padding:50px 0;border-top:1px solid var(--line);}
+  .cs-label{font-weight:600;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;color:var(--peach-deep);display:block;margin-bottom:16px;}
+  .cs-section h2{font-family:'Fraunces',serif;font-weight:500;font-size:1.7rem;margin:0 0 16px;}
+  .cs-section > .wrap > p{color:var(--muted);font-size:1rem;max-width:68ch;margin:0 0 20px;}
+
+  .cs-visual{
+    border-radius:18px;background:var(--cream);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;padding:40px;margin:26px 0 12px;
+  }
+  .cs-visual-caption{font-size:.85rem;color:var(--muted);font-style:italic;}
+
+  .cs-cta{padding:30px 0 100px;}
+  .cs-cta .gi-card{
+    background:var(--black);color:#fff;border-radius:24px;padding:60px;text-align:center;
+  }
+  .cs-cta h2{font-family:'Fraunces',serif;font-weight:500;font-size:1.9rem;margin:0 0 14px;color:#fff;}
+  .cs-cta p{color:rgba(255,255,255,.7);font-size:1rem;max-width:48ch;margin:0 auto 26px;}
+  .cs-cta .btn.primary{background:var(--peach);border-color:var(--peach);color:var(--ink);}
+
+  .cs-more{padding:20px 0 60px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted);}
+  .cs-more a{font-weight:600;text-decoration:underline;color:var(--ink);}
+
+  footer.site-footer{padding:30px 0;border-top:1px solid var(--line);}
+  footer.site-footer .wrap{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);}
+
+  @media (max-width:860px){
+    .cs-split{grid-template-columns:1fr;gap:26px;}
+  }
+  @media (max-width:760px){
+    .page-head h1{font-size:1.9rem;}
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header>
+  <nav class="wrap" aria-label="Primary">
+    <a href="index.html" class="brand">Sara Shipley</a>
+    <button class="navtoggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">&#9776;</button>
+    <div class="navlinks" id="navLinks">
+      <a href="index.html#work">Work</a>
+      <a href="services.html">Services</a>
+      <a href="contact.html">Contact</a>
+      <a href="contact.html" class="btn outline">Book Consultation</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="page-head">
+  <div class="wrap">
+    <span class="eyebrow">Case Study &middot; In progress</span>
+    <h1>Ather Alchemy: building a practice without borders</h1>
+    <p class="lede">A grief counselling practitioner based in the Himalayas wanted to bring her work to clients internationally. I'm building the tool that makes that possible, handling every aspect from ideation through to a live product.</p>
+    <div class="cs-meta-row">
+      <div class="cs-meta-item"><strong>Role</strong>UX design &amp; development, end to end</div>
+      <div class="cs-meta-item"><strong>Status</strong>In progress</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap cs-split">
+    <div>
+      <h3>The Challenge</h3>
+      <p>Grief counselling is deeply personal work, built on trust. Bringing it online for an international audience means getting the tone right for people in a vulnerable place, making booking and communication simple across time zones, and doing it all without the practitioner needing to become a website administrator.</p>
+    </div>
+    <div>
+      <h3>The Approach</h3>
+      <p>Working closely with the practitioner from the very start, shaping the site's structure, tone and booking flow around how she actually works with clients, rather than fitting her practice into a generic template.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cs-section">
+  <div class="wrap">
+    <span class="cs-label">Where it stands</span>
+    <h2>Currently in build</h2>
+    <p>This project is still underway, so there isn't a live site or screenshots to share just yet. I'll update this page with real screens and outcomes once it launches.</p>
+    <div class="cs-visual">
+      <svg width="160" height="140" viewBox="0 0 160 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 115 L55 45 L78 78 L100 40 L150 115 Z" stroke="#15141a" stroke-width="2" stroke-linejoin="round" fill="#f3cfc0" fill-opacity=".55"/>
+        <circle cx="118" cy="30" r="12" stroke="#15141a" stroke-width="2" fill="#e8b6a3" fill-opacity=".7"/>
+        <line x1="4" y1="115" x2="156" y2="115" stroke="#15141a" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <p class="cs-visual-caption">Screenshots coming soon, once the site is live.</p>
+  </div>
+</section>
+
+<section class="cs-cta">
+  <div class="wrap">
+    <div class="gi-card">
+      <h2>Have an idea you want to bring to life?</h2>
+      <p>Whether it's a specialist practice or something else entirely, let's talk about how to build it properly from the ground up.</p>
+      <a href="contact.html" class="btn primary">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<div class="wrap cs-more">
+  More case studies: <a href="case-study-swansea.html">Swansea Women's Aid</a> &middot; <a href="case-study-sober-points.html">Sober Points</a> &middot; <a href="index.html#work">Back to all projects</a>
+</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; Sara Shipley &middot; UX Design &amp; Consulting</span>
+    <span>Swansea, UK</span>
+  </div>
+</footer>
+
+<script>
+  var navToggle = document.getElementById('navToggle');
+  var navLinksEl = document.getElementById('navLinks');
+  navToggle.addEventListener('click', function(){
+    var isOpen = navLinksEl.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+  navLinksEl.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ navLinksEl.classList.remove('open'); });
+  });
+</script>
+
+</body>
+</html>
