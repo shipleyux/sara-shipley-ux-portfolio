@@ -57,8 +57,7 @@
   h1.hero-head{font-family:'Fraunces',serif;font-weight:500;font-size:3rem;line-height:1.1;margin:0 0 24px;letter-spacing:-.01em;}
   .hero-lede{font-size:1.1rem;color:var(--muted);max-width:40ch;margin:0 0 32px;}
   .hero-photo-wrap{position:relative;border-radius:28px;overflow:hidden;background:linear-gradient(160deg,var(--peach),var(--peach-deep));aspect-ratio:4/4.6;display:flex;align-items:center;justify-content:center;}
-  .hero-photo-mark{font-family:'Fraunces',serif;font-weight:500;font-size:4rem;color:var(--ink);opacity:.85;}
-  .hero-photo-caption{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);opacity:.6;}
+  .hero-photo-wrap img{width:100%;height:100%;object-fit:cover;}
 
   /* APPROACH */
   .approach{padding:40px 0 90px;}
@@ -68,7 +67,7 @@
   .approach-item:last-child{margin-bottom:0;}
   .approach-visual{
     border-radius:18px;aspect-ratio:1/1;background:var(--cream);border:1px solid var(--line);
-    display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-size:1.6rem;color:var(--muted);
+    display:flex;align-items:center;justify-content:center;
   }
   .approach-copy h3{font-family:'Fraunces',serif;font-weight:500;font-size:1.5rem;margin:0 0 12px;}
   .approach-copy p{color:var(--muted);font-size:.98rem;margin:0;}
@@ -153,6 +152,7 @@
   .faq-a p{color:var(--muted);font-size:.95rem;margin:0 0 22px;max-width:52ch;}
   .faq-visual{
     border-radius:18px;aspect-ratio:4/4.6;background:var(--cream);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;padding:50px;
   }
   @media (max-width:860px){
     .faq-grid{grid-template-columns:1fr;}
@@ -216,8 +216,7 @@
     </div>
     <div>
       <div class="hero-photo-wrap">
-        <span class="hero-photo-mark">SS</span>
-        <span class="hero-photo-caption">Photo coming soon</span>
+        <img src="images/sara-shipley.jpg" alt="Sara Shipley, UX designer">
       </div>
     </div>
   </div>
@@ -229,14 +228,24 @@
 
     <div class="approach-grid">
       <div class="approach-item">
-        <div class="approach-visual">01</div>
+        <div class="approach-visual">
+          <svg width="56" height="56" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="38" cy="50" r="26" stroke="#15141a" stroke-width="2" fill="#f3cfc0" fill-opacity=".55"/>
+            <circle cx="62" cy="50" r="26" stroke="#15141a" stroke-width="2" fill="#e8b6a3" fill-opacity=".55"/>
+          </svg>
+        </div>
         <div class="approach-copy">
           <h3>Collaborative</h3>
           <p>I work as an extension of your team, not a black box. We'll talk through exactly what you need on a quick call, and you'll always know what's happening and why, no jargon, no guessing what things cost.</p>
         </div>
       </div>
       <div class="approach-item">
-        <div class="approach-visual">02</div>
+        <div class="approach-visual">
+          <svg width="56" height="56" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50 20a30 30 0 1 1 -21.2 8.8" stroke="#15141a" stroke-width="3" stroke-linecap="round"/>
+            <path d="M22 18 L28.8 28.8 L38 21" stroke="#15141a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
         <div class="approach-copy">
           <h3>Iterative</h3>
           <p>I build in stages, so you can see progress early and give feedback as we go. A new idea partway through is never a problem, it's just the next step, not a reason to start again.</p>
@@ -276,7 +285,7 @@
           <span class="cs-tag">Crisis-support charity</span>
           <p>Rebuilt around three audiences with very different needs. I ran the research myself, then restructured the whole site so crisis support comes first, not buried in a 12-item menu.</p>
         </div>
-        <a href="https://www.swanseawomensaid.com" target="_blank">Read case study &rarr;</a>
+        <a href="case-study-swansea.html">Read case study &rarr;</a>
       </div>
       <div class="cs-tile">
         <div>
@@ -284,6 +293,7 @@
           <span class="cs-tag">Web &amp; native app</span>
           <p>A TripAdvisor for the sober world: a web and native app that helps people find venues where they'll feel included and get a great drink when they get there. Taken from concept through to a live product, owning design and development end to end.</p>
         </div>
+        <a href="case-study-sober-points.html">Read case study &rarr;</a>
       </div>
       <div class="cs-tile">
         <div>
@@ -291,6 +301,7 @@
           <span class="cs-tag">In progress</span>
           <p>A grief counselling practitioner based in the Himalayas wanted to bring her work to clients internationally. Building the tool that makes that possible, handling every aspect from ideation through to a live product.</p>
         </div>
+        <a href="case-study-ather-alchemy.html">Read case study &rarr;</a>
       </div>
     </div>
   </div>
@@ -348,7 +359,18 @@
         </div>
       </div>
     </div>
-    <div class="faq-visual"></div>
+    <div class="faq-visual">
+      <svg width="100%" height="100%" viewBox="0 0 200 230" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="4" y="4" width="192" height="222" rx="14" stroke="#15141a" stroke-width="2" fill="#ffffff"/>
+        <rect x="18" y="18" width="164" height="18" rx="5" fill="#ece6e1"/>
+        <circle cx="28" cy="27" r="4" fill="#e8b6a3"/>
+        <rect x="18" y="48" width="164" height="70" rx="10" fill="#f3cfc0" fill-opacity=".55" stroke="#15141a" stroke-width="1.5"/>
+        <rect x="18" y="130" width="76" height="10" rx="5" fill="#ece6e1"/>
+        <rect x="18" y="148" width="164" height="8" rx="4" fill="#ece6e1"/>
+        <rect x="18" y="164" width="130" height="8" rx="4" fill="#ece6e1"/>
+        <rect x="18" y="188" width="70" height="26" rx="13" fill="#15141a"/>
+      </svg>
+    </div>
   </div>
 </section>
 
